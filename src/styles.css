@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/forms";
 
 /* Para que funcione la clase `.dark` en el <html> como en el prototipo */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -169,4 +170,12 @@
 
 .animate-celestial {
   animation: spin-slow 8s linear infinite;
+}
+
+@utility duration-state-change {
+  transition-duration: 150ms;
+}
+
+@utility duration-card-reveal {
+  transition-duration: 450ms;
 }
