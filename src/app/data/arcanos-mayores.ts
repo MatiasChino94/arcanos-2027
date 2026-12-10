@@ -1,31 +1,4 @@
-export interface Predicciones {
-  amor: string;
-  trabajo: string;
-  bienestar: string;
-}
-
-export interface Consejo {
-  titulo: string;
-  texto: string;
-}
-
-export interface Arcano {
-  numero: number;            
-  nombre: string;
-  imagen: string;           
-  subtitulo: string;         
-  palabrasClave: string[];
-  significado: string;       
-  luz: string;               
-  sombra: string;            
-  mensajeCentral: string;    
-  lecturaDetallada: string;  
-  elemento: string;
-  regencia: string;          
-  claveAnio: string;
-  predicciones: Predicciones;
-  consejo: Consejo;
-}
+import { Arcano } from '../models/arcano.model';
 
 export const ARCANOS_MAYORES: Arcano[] = [
   {
