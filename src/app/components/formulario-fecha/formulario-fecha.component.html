@@ -1,0 +1,72 @@
+<article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+  <form class="flex flex-col gap-gutter-lg" (ngSubmit)="enviar()">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+
+      <!-- Día -->
+      <label class="flex flex-col gap-gutter-sm w-full">
+        <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Día</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-primary dark:text-dark-primary pointer-events-none">today</span>
+          <input
+            id="birth-day"
+            name="birthDay"
+            type="number"
+            min="1"
+            max="31"
+            inputmode="numeric"
+            placeholder="Ej. 17"
+            aria-describedby="birth-date-hint"
+            [(ngModel)]="dia"
+            [attr.aria-invalid]="diaConError() ? 'true' : null"
+            class="w-full rounded-base bg-light-surface-container-highest dark:bg-dark-surface-container-highest border border-light-outline-variant dark:border-dark-outline-variant pl-section pr-gutter-md py-gutter-md text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary aria-invalid:border-light-error dark:aria-invalid:border-dark-error"
+          />
+        </div>
+      </label>
+
+      <!-- Mes -->
+      <label class="flex flex-col gap-gutter-sm w-full">
+        <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Mes</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-primary dark:text-dark-primary pointer-events-none">calendar_month</span>
+          <select
+            id="birth-month"
+            name="birthMonth"
+            aria-describedby="birth-date-hint"
+            [(ngModel)]="mes"
+            [attr.aria-invalid]="mesConError() ? 'true' : null"
+            class="w-full rounded-base bg-light-surface-container-highest dark:bg-dark-surface-container-highest border border-light-outline-variant dark:border-dark-outline-variant pl-section pr-gutter-lg py-gutter-md text-body-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary aria-invalid:border-light-error dark:aria-invalid:border-dark-error"
+          >
+            <option [ngValue]="null">Selecciona tu mes</option>
+            @for (opcion of meses; track opcion.valor) {
+              <option [ngValue]="opcion.valor">{{ opcion.etiqueta }}</option>
+            }
+          </select>
+        </div>
+      </label>
+    </div>
+
+    
+    <div class="flex flex-col gap-gutter-xs">
+      <span id="birth-date-hint" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Solo necesitamos tu día y mes natal para calcular tu arcano del 2027.
+      </span>
+      @if (mensajeError()) {
+        <span id="birth-date-error" role="alert" class="font-body text-body-md text-light-error dark:text-dark-error">
+          {{ mensajeError() }}
+        </span>
+      }
+    </div>
+
+    
+    <div class="flex flex-col gap-gutter-sm">
+      <button
+        type="submit"
+        [disabled]="cargando()"
+        class="self-center inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span>Descubrir mi carta 2027</span>
+      </button>
+    </div>
+  </form>
+</article>
