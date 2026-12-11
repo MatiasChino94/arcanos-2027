@@ -1,0 +1,43 @@
+<article
+  aria-live="polite"
+  aria-busy="true"
+  class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl md:p-section flex flex-col items-center text-center gap-gutter-lg"
+>
+  <!-- Animación -->
+  <div class="relative flex items-center justify-center w-24 h-24">
+    <svg class="w-24 h-24 text-light-primary dark:text-dark-primary animate-celestial motion-reduce:animate-none" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+      <circle cx="48" cy="48" r="42" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" style="transform-box: fill-box; transform-origin: center;"></circle>
+      <circle cx="48" cy="48" r="42" stroke="currentColor" stroke-width="2" stroke-dasharray="64 200" stroke-linecap="round" style="transform-box: fill-box; transform-origin: center;"></circle>
+      <circle cx="48" cy="48" r="30" stroke="currentColor" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="6 6" style="transform-box: fill-box; transform-origin: center;"></circle>
+    </svg>
+    <span class="material-symbols-outlined absolute text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
+  </div>
+
+  <!-- Badge -->
+  <div class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+    <span class="font-label text-label-sm uppercase">Consultando los arcanos</span>
+  </div>
+
+  <!-- Título y texto: cambian a mitad de la carga -->
+  <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
+    @if (alineando()) {
+      Alineando tu arcano del año...
+    } @else {
+      Barajando tu carta para el 2027...
+    }
+  </h2>
+
+  <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+    @if (alineando()) {
+      Tu carta de 2027 está lista para revelarse.
+    } @else {
+      Estamos calculando la vibración numerológica de tu fecha de nacimiento para revelar el arcano mayor que guiará tu próximo año.
+    }
+  </p>
+
+  <!-- Pie -->
+  <div class="w-full max-w-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+    <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary" aria-hidden="true">hourglass_top</span>
+    <span class="font-body text-body-md">Tu lectura estará lista en un instante</span>
+  </div>
+</article>
