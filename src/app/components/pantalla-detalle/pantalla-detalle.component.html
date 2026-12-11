@@ -1,0 +1,118 @@
+<div class="flex flex-col gap-gutter-xl">
+
+  <!-- Barra superior: volver y fecha -->
+  <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+    <button
+      type="button"
+      (click)="volver.emit()"
+      class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary dark:text-dark-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      <span>Volver al resultado</span>
+    </button>
+
+    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+      Fecha consultada: {{ lectura().fechaFormateada }}
+    </span>
+  </div>
+
+  <!-- Tarjeta principal -->
+  <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+
+    <!-- Imagen -->
+    <div class="md:col-span-3">
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <img
+          [src]="arcano().imagen"
+          [alt]="'Ilustración del arcano ' + arcano().nombre + ' para 2027'"
+          class="w-full h-auto block"
+        />
+      </div>
+    </div>
+
+    <!-- Textos -->
+    <div class="md:col-span-9 flex flex-col gap-gutter-md">
+      <div class="inline-flex items-center self-start px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+        <span class="font-label text-label-sm uppercase">
+          Arcano {{ arcano().numero | romano }} · Lectura detallada 2027
+        </span>
+      </div>
+
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary dark:text-dark-primary text-balance">
+        {{ arcano().nombre }}
+      </h1>
+
+      <p class="font-title text-title-lg text-light-secondary dark:text-dark-secondary">
+        {{ arcano().subtitulo }}
+      </p>
+
+      <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+        {{ arcano().lecturaDetallada }}
+      </p>
+
+      <!-- Ficha: elemento, regencia y clave del año -->
+      <dl class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap gap-x-gutter-xl gap-y-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Elemento</dt>
+          <dd class="font-label text-label-lg text-light-secondary dark:text-dark-secondary">{{ arcano().elemento }}</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Regencia</dt>
+          <dd class="font-label text-label-lg text-light-secondary dark:text-dark-secondary">{{ arcano().regencia }}</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Clave del año</dt>
+          <dd class="font-label text-label-lg text-light-primary dark:text-dark-primary">{{ arcano().claveAnio }}</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+
+  <!-- Predicciones por área -->
+  <section class="flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
+        Predicciones por área para 2027
+      </h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Cómo se manifiesta la energía de {{ arcano().nombre }} en los ámbitos principales de tu año.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      @for (area of areas(); track area.titulo) {
+        <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">{{ area.icono }}</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">{{ area.titulo }}</h3>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            {{ area.texto }}
+          </p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Consejo para el 2027 -->
+  <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl flex items-center justify-between gap-gutter-lg flex-wrap">
+    <div class="flex flex-col gap-gutter-sm max-w-prose">
+      <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">Consejo para el 2027</span>
+      <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary text-balance">
+        {{ arcano().consejo.titulo }}
+      </h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+        {{ arcano().consejo.texto }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="reiniciar.emit()"
+      class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+      <span>Consultar otra fecha</span>
+    </button>
+  </section>
+</div>
