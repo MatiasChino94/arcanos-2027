@@ -1,4 +1,4 @@
-export type EtapaLectura = 'espera' | 'cargando' | 'revelada';
+export type Estado = 'inicio' | 'cargando' | 'resultado' | 'detalle';
 
 export interface Predicciones {
   amor: string;
