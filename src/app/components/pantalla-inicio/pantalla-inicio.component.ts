@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { calcularNumeroArcano } from '../../utils/arcano-calculo';
 import { SEO_POR_DEFECTO, SeoService } from '../../services/seo-service';
@@ -10,6 +10,7 @@ import { CartaEsperaComponent } from '../carta-espera/carta-espera.component';
 @Component({
   selector: 'app-pantalla-inicio',
   imports: [HeroComponent, FormularioFechaComponent, CartaEsperaComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pantalla-inicio.component.html',
 })
 export class PantallaInicioComponent implements OnInit {

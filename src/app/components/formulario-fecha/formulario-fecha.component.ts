@@ -1,4 +1,4 @@
-import { Component, computed, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, output, signal } from '@angular/core';
 import { ANIO } from '../../config';
 import { esFechaNacimientoValida, obtenerMeses } from '../../utils/arcano-calculo';
 import { FechaNacimientoInput } from '../../models/arcano.model';
@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-formulario-fecha',
   imports: [FormsModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './formulario-fecha.component.html',
 })
 export class FormularioFechaComponent {

@@ -1,4 +1,11 @@
-import { Component, OnInit, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ANIO } from '../../config';
 import { ArcanoService } from '../../services/arcano-service';
@@ -8,6 +15,7 @@ import { RomanoPipe } from '../../pipes/romano-pipe';
 @Component({
   selector: 'app-pantalla-detalle',
   imports: [RomanoPipe, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pantalla-detalle.component.html',
 })
 export class PantallaDetalleComponent implements OnInit {

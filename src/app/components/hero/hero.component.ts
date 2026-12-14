@@ -1,9 +1,10 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ANIO } from '../../config';
 
 @Component({
   selector: 'app-hero',
   imports: [],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.component.html',
 })
 export class HeroComponent {
