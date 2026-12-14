@@ -36,6 +36,17 @@ describe('ArcanoService', () => {
     expect(meses[11]).toEqual({ valor: 12, etiqueta: 'Diciembre' });
   });
 
+  it('obtiene un arcano por su número', () => {
+    expect(service.obtenerArcano(0)?.nombre).toBe('El Loco');
+    expect(service.obtenerArcano(21)?.nombre).toBe('El Mundo');
+  });
+
+  it('devuelve undefined para números fuera de rango', () => {
+    expect(service.obtenerArcano(22)).toBeUndefined();
+    expect(service.obtenerArcano(-1)).toBeUndefined();
+    expect(service.obtenerArcano(6.5)).toBeUndefined();
+  });
+
   it('rechaza fechas inexistentes', () => {
     expect(service.esFechaNacimientoValida(31, 4)).toBe(false);
     expect(service.esFechaNacimientoValida(30, 2)).toBe(false);

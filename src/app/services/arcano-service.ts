@@ -34,6 +34,10 @@ export class ArcanoService {
     }));
   }
 
+  obtenerArcano(numero: number): Arcano | undefined {
+    return this.arcanosPorNumero.get(numero);
+  }
+
   esFechaNacimientoValida(dia: number, mes: number): boolean {
     if (!Number.isInteger(dia) || !Number.isInteger(mes)) {
       return false;
