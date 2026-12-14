@@ -76,6 +76,17 @@
     </div>
   </article>
 
+  <!-- Significado del arcano -->
+  <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm">
+    <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">Significado</span>
+    <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary text-balance">
+      La energía de {{ arcano().nombre }}
+    </h2>
+    <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+      {{ arcano().significado }}
+    </p>
+  </section>
+
   <!-- Predicciones por área -->
   <section class="flex flex-col gap-gutter-lg">
     <div class="flex flex-col gap-gutter-sm">
