@@ -87,6 +87,40 @@
     </p>
   </section>
 
+  <!-- Luz y sombra del arcano -->
+  <section class="flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
+        Luz y sombra
+      </h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Las dos caras de la energía de {{ arcano().nombre }}: lo que impulsa tu año y lo que conviene mirar con atención.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Luz</h3>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          {{ arcano().luz }}
+        </p>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-secondary dark:text-dark-secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Sombra</h3>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          {{ arcano().sombra }}
+        </p>
+      </article>
+    </div>
+  </section>
+
   <!-- Predicciones por área -->
   <section class="flex flex-col gap-gutter-lg">
     <div class="flex flex-col gap-gutter-sm">
