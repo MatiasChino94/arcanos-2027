@@ -13,6 +13,8 @@ export interface Arcano {
   numero: number;
   nombre: string;
   imagen: string;
+  ancho: number;
+  alto: number;
   subtitulo: string;
   palabrasClave: string[];
   significado: string;

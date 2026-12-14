@@ -26,6 +26,8 @@
         <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
           <img
             [src]="arcano().imagen"
+            [attr.width]="arcano().ancho"
+            [attr.height]="arcano().alto"
             [alt]="'Ilustración del arcano ' + arcano().nombre + ' para ' + anio"
             class="w-full h-auto block"
           />
