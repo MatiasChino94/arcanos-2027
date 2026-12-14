@@ -1,6 +1,6 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
+import { Component, computed, output, signal } from '@angular/core';
 import { ANIO } from '../../config';
-import { ArcanoService } from '../../services/arcano-service';
+import { esFechaNacimientoValida, obtenerMeses } from '../../utils/arcano-calculo';
 import { FechaNacimientoInput } from '../../models/arcano.model';
 import { FormsModule } from '@angular/forms';
 
@@ -13,9 +13,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class FormularioFechaComponent {
 
-  private readonly arcanoService = inject(ArcanoService)
-
-  readonly meses = this.arcanoService.obtenerMeses()
+  readonly meses = obtenerMeses()
 
   protected readonly anio = ANIO
 
@@ -33,7 +31,7 @@ export class FormularioFechaComponent {
   private readonly mesValido = computed(() => this.mes() !== null);
 
   private readonly fechaValida = computed(() =>
-    this.arcanoService.esFechaNacimientoValida(this.dia() ?? NaN, this.mes() ?? NaN)
+    esFechaNacimientoValida(this.dia() ?? NaN, this.mes() ?? NaN)
   );
 
   readonly diaConError = computed(

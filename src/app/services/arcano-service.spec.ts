@@ -9,33 +9,6 @@ describe('ArcanoService', () => {
     service = TestBed.inject(ArcanoService);
   });
 
-  it('suma los dígitos de día, mes y año: 17/12 -> 22 -> El Loco', () => {
-    expect(service.calcularArcano(17, 12).numero).toBe(0);
-  });
-
-  it('calcula 12/12 -> 17 (La Estrella)', () => {
-    expect(service.calcularArcano(12, 12).numero).toBe(17);
-  });
-
-  it('calcula 10/1 -> 13 (La Muerte)', () => {
-    expect(service.calcularArcano(10, 1).numero).toBe(13);
-  });
-
-  it('reduce cuando el total supera 21: 29/8 -> 30 -> 3', () => {
-    expect(service.calcularArcano(29, 8).numero).toBe(3);
-  });
-
-  it('calcula 31/12 -> 18 (La Luna)', () => {
-    expect(service.calcularArcano(31, 12).numero).toBe(18);
-  });
-
-  it('devuelve los 12 meses en orden', () => {
-    const meses = service.obtenerMeses();
-    expect(meses.length).toBe(12);
-    expect(meses[0]).toEqual({ valor: 1, etiqueta: 'Enero' });
-    expect(meses[11]).toEqual({ valor: 12, etiqueta: 'Diciembre' });
-  });
-
   it('obtiene un arcano por su número', () => {
     expect(service.obtenerArcano(0)?.nombre).toBe('El Loco');
     expect(service.obtenerArcano(21)?.nombre).toBe('El Mundo');
@@ -45,24 +18,5 @@ describe('ArcanoService', () => {
     expect(service.obtenerArcano(22)).toBeUndefined();
     expect(service.obtenerArcano(-1)).toBeUndefined();
     expect(service.obtenerArcano(6.5)).toBeUndefined();
-  });
-
-  it('rechaza fechas inexistentes', () => {
-    expect(service.esFechaNacimientoValida(31, 4)).toBe(false);
-    expect(service.esFechaNacimientoValida(30, 2)).toBe(false);
-    expect(service.esFechaNacimientoValida(29, 2)).toBe(true);
-    expect(service.esFechaNacimientoValida(0, 1)).toBe(false);
-    expect(service.esFechaNacimientoValida(1, 13)).toBe(false);
-  });
-
-  it('siempre devuelve un arcano entre 0 y 21', () => {
-    for (let mes = 1; mes <= 12; mes++) {
-      for (let dia = 1; dia <= 31; dia++) {
-        if (!service.esFechaNacimientoValida(dia, mes)) continue;
-        const numero = service.calcularArcano(dia, mes).numero;
-        expect(numero).toBeGreaterThanOrEqual(0);
-        expect(numero).toBeLessThanOrEqual(21);
-      }
-    }
   });
 });
