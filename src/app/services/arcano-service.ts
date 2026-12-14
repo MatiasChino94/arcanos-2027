@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ANIO } from '../config';
 import { ARCANOS_MAYORES } from '../data/arcanos-mayores';
 import { LecturaArcano, Arcano } from '../models/arcano.model';
 
@@ -18,8 +19,6 @@ const MESES: string[] = [
   'Noviembre',
   'Diciembre',
 ]
-
-const ANIO = 2027;
 
 @Injectable({ providedIn: 'root', })
 export class ArcanoService {
