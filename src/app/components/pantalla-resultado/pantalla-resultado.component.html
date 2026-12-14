@@ -7,13 +7,8 @@
     subtitulo="Esta es la energía principal que acompaña tu ciclo anual según tu día y mes de nacimiento."
   />
 
-  <!-- Fecha consultada -->
-  <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md flex-wrap">
-    <div class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">Fecha consultada</span>
-      <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">{{ lectura().fechaFormateada }}</span>
-    </div>
-
+  <!-- Consultar otra fecha -->
+  <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex items-center justify-end gap-gutter-md flex-wrap">
     <button
       type="button"
       (click)="reiniciar.emit()"
