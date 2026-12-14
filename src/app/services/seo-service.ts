@@ -3,7 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ANIO } from '../config';
 
 export const SEO_POR_DEFECTO = {
-  titulo: `Arcano ${ANIO} - Tu Carta de Tarot del Año`,
+  titulo: `BellatrixTarot - Arcano ${ANIO} | Tu Carta de Tarot del Año`,
   descripcion:
     `Descubre el arcano mayor que guía tu ${ANIO} según tu fecha de nacimiento: lectura detallada, luz y sombra, y predicciones en amor, trabajo y bienestar.`,
 };

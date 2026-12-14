@@ -32,7 +32,7 @@ export class PantallaDetalleComponent implements OnInit {
   ngOnInit(): void {
     const arcano = this.arcano();
     this.seo.actualizar(
-      `${arcano.nombre} - Arcano ${arcano.numero} | Arcano ${this.anio}`,
+      `${arcano.nombre} - Arcano ${arcano.numero} | BellatrixTarot`,
       `${arcano.subtitulo}. ${arcano.significado}`
     );
   }

@@ -1,4 +1,4 @@
-# Arcano 2027
+# BellatrixTarot · Arcano 2027
 
 Aplicación web que calcula tu **arcano mayor del año** a partir de tu día y mes de nacimiento.
 
