@@ -2,14 +2,13 @@
 
   <!-- Barra superior: volver -->
   <div class="flex items-center justify-between gap-gutter-md flex-wrap">
-    <button
-      type="button"
-      (click)="volver.emit()"
+    <a
+      routerLink="/"
       class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-primary dark:text-dark-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-      <span>Volver al resultado</span>
-    </button>
+      <span>Volver al inicio</span>
+    </a>
   </div>
 
   <!-- Tarjeta principal -->
@@ -155,13 +154,12 @@
       </p>
     </div>
 
-    <button
-      type="button"
-      (click)="reiniciar.emit()"
+    <a
+      routerLink="/"
       class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
       <span>Consultar otra fecha</span>
-    </button>
+    </a>
   </section>
 </div>

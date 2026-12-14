@@ -1,0 +1,10 @@
+<!-- Arriba: título y formulario -->
+<section class="flex flex-col gap-gutter-lg">
+  <app-hero />
+  <app-formulario-fecha (consultar)="onConsultar($event)" />
+</section>
+
+<!-- Abajo: escenario de la carta -->
+<section class="flex flex-col gap-gutter-lg">
+  <app-carta-espera />
+</section>
