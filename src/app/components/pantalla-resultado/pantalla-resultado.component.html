@@ -1,0 +1,77 @@
+<div class="flex flex-col gap-gutter-lg animate-resultado-reveal">
+
+    <!-- Badge, título y subtítulo (reutilizamos el componente hero) -->
+    <app-hero
+      badge="Lectura revelada · {{ anio }}"
+      titulo="Tu arcano para el {{ anio }}"
+      subtitulo="Esta es la energía principal que acompaña tu ciclo anual según tu día y mes de nacimiento."
+    />
+
+    <!-- Fecha consultada y consultar otra fecha -->
+    <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex items-center gap-gutter-md flex-wrap">
+      @if (fechaConsultada(); as fecha) {
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">Fecha consultada</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">{{ fecha }}</span>
+        </div>
+      }
+
+      <a
+        routerLink="/"
+        class="ml-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+        <span>Consultar otra fecha</span>
+      </a>
+    </div>
+
+    <!-- Tarjeta de la carta -->
+    <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+
+      <!-- Imagen -->
+      <div class="md:col-span-5">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+          <img
+            [src]="arcano().imagen"
+            [attr.width]="arcano().ancho"
+            [attr.height]="arcano().alto"
+            [alt]="'Ilustración del arcano ' + arcano().nombre + ' para ' + anio"
+            class="w-full h-auto block"
+          />
+        </div>
+      </div>
+
+      <!-- Textos -->
+      <div class="md:col-span-7 flex flex-col gap-gutter-md">
+        <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">
+          Arcano {{ arcano().numero | romano }} · Año {{ anio }}
+        </span>
+
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
+          {{ arcano().nombre }}
+        </h2>
+
+        <p class="font-title text-title-lg text-light-secondary dark:text-dark-secondary">
+          {{ arcano().subtitulo }}
+        </p>
+
+        <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+          {{ arcano().mensajeCentral }}
+        </p>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
+          <span class="font-body text-body-md">Mensaje central del ciclo {{ anio }}</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Botón principal -->
+    <a
+      [routerLink]="['/detalle', arcano().numero]"
+      class="self-center inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+      <span>Lectura detallada</span>
+    </a>
+  </div>

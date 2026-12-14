@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist/arcano/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Fallback SPA: las rutas no prerenderizadas cargan la app y el guard
+# redirige al inicio. Sin "force" (!) para que los HTML prerenderizados
+# (/, /resultado/:n, /detalle/:n) tengan prioridad.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
