@@ -46,6 +46,14 @@
         {{ arcano().subtitulo }}
       </p>
 
+      <ul class="flex flex-wrap gap-gutter-sm" aria-label="Palabras clave del arcano">
+        @for (palabra of arcano().palabrasClave; track palabra) {
+          <li class="rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">
+            {{ palabra }}
+          </li>
+        }
+      </ul>
+
       <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
         {{ arcano().lecturaDetallada }}
       </p>
