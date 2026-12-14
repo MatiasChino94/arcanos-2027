@@ -11,63 +11,37 @@
   --color-light-primary: #7A5903;
   --color-light-on-primary: #FFFFFF;
   --color-light-primary-container: #F6C86E;
-  --color-light-on-primary-container: #725200;
   --color-light-secondary: #3E6376;
-  --color-light-on-secondary: #FFFFFF;
   --color-light-secondary-container: #C2E8FF;
   --color-light-on-secondary-container: #44697C;
-  --color-light-tertiary: #2B6389;
-  --color-light-on-tertiary: #FFFFFF;
   --color-light-error: #BA1A1A;
-  --color-light-on-error: #FFFFFF;
-  --color-light-background: #F6FAFF;
-  --color-light-on-background: #0A1D29;
-  --color-light-surface: #F6FAFF;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #EBF5FF;
   --color-light-surface-container: #DFF0FF;
   --color-light-surface-container-high: #D8EBFB;
   --color-light-surface-container-highest: #D2E5F6;
   --color-light-on-surface: #0A1D29;
-  --color-light-surface-variant: #EEE1CD;
   --color-light-on-surface-variant: #4E4637;
-  --color-light-outline: #807665;
   --color-light-outline-variant: #D2C5B2;
 
   --color-dark-primary: #FFE8C2;
   --color-dark-on-primary: #412D00;
   --color-dark-primary-container: #F6C86E;
-  --color-dark-on-primary-container: #725200;
   --color-dark-secondary: #A6CCE2;
-  --color-dark-on-secondary: #093446;
   --color-dark-secondary-container: #284D60;
   --color-dark-on-secondary-container: #98BED3;
-  --color-dark-tertiary: #DAEDFF;
-  --color-dark-on-tertiary: #00344F;
   --color-dark-error: #FFB4AB;
-  --color-dark-on-error: #690005;
-  --color-dark-background: #031521;
-  --color-dark-on-background: #D2E5F6;
   --color-dark-surface: #031521;
-  --color-dark-surface-dim: #031521;
-  --color-dark-surface-bright: #2A3B48;
   --color-dark-surface-container-lowest: #00101B;
-  --color-dark-surface-container-low: #0A1D29;
   --color-dark-surface-container: #0F212E;
   --color-dark-surface-container-high: #1A2C38;
   --color-dark-surface-container-highest: #253744;
   --color-dark-on-surface: #D2E5F6;
-  --color-dark-surface-variant: #4E4637;
   --color-dark-on-surface-variant: #D2C5B2;
-  --color-dark-outline: #9A8F7E;
   --color-dark-outline-variant: #4E4637;
 
   /* Bordes redondeados */
-  --radius-sm: 4px;
   --radius-base: 8px;
-  --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
   --radius-full: 9999px;
 
   /* Espaciados personalizados */
@@ -77,7 +51,6 @@
   --spacing-gutter-lg: 24px;
   --spacing-gutter-xl: 32px;
   --spacing-section: 48px;
-  --spacing-page-margin: 24px;
 
   /* Tipografías */
   --font-display: "Syne", sans-serif;
@@ -143,10 +116,7 @@
 }
 
 /* Íconos de Material Symbols */
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
+.material-symbols-outlined {
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -182,8 +152,4 @@
 
 @utility duration-state-change {
   transition-duration: 150ms;
-}
-
-@utility duration-card-reveal {
-  transition-duration: 450ms;
 }
