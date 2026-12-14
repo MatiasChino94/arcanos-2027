@@ -1,5 +1,6 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 
@@ -7,7 +8,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes, withComponentInputBinding())],
     }).compileComponents();
   });
 
@@ -26,5 +27,19 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain(
       'Descubre tu carta para el 2027'
     );
+  });
+
+  it('debería enfocar el título al navegar a otra pantalla', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigate(['/']);
+    fixture.detectChanges();
+
+    await router.navigate(['/detalle', 6]);
+    fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(document.activeElement).toBe(compiled.querySelector('h1'));
   });
 });
