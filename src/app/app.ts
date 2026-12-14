@@ -3,7 +3,7 @@ import { Component, inject, signal} from '@angular/core';
 import { HeaderBar } from './components/header-bar/header-bar';
 import { HeroComponent } from './components/hero/hero.component';
 import { FormularioFechaComponent } from './components/formulario-fecha/formulario-fecha.component';
-import { Estado, FechaNacimientoInput, LecturaArcano } from './models/arcano.model';
+import { Estado, FechaNacimientoInput, Arcano } from './models/arcano.model';
 import { CartaEsperaComponent } from './components/carta-espera/carta-espera.component';
 import { ArcanoService } from './services/arcano-service';
 import { PantallaCargaComponent } from './components/pantalla-carga/pantalla-carga.component';
@@ -22,19 +22,19 @@ export class App {
   private readonly arcanoService = inject(ArcanoService);
 
   protected readonly estado = signal<Estado>('inicio');
-  protected readonly lectura = signal<LecturaArcano | null>(null);
+  protected readonly arcano = signal<Arcano | null>(null);
 
   protected onConsultar({ dia, mes }: FechaNacimientoInput) : void {
     this.irA('cargando');
 
     setTimeout(() => {
-      this.lectura.set(this.arcanoService.calcularLectura(dia, mes));
+      this.arcano.set(this.arcanoService.calcularArcano(dia, mes));
       this.irA('resultado');
     }, DURACION_CARGA_MS);
   }
 
   protected reiniciar(): void {
-    this.lectura.set(null);
+    this.arcano.set(null);
     this.irA('inicio');
   }
 

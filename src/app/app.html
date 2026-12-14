@@ -27,9 +27,9 @@
       }
 
       @case ('resultado') {
-        @if (lectura(); as l) {
+        @if (arcano(); as a) {
           <app-pantalla-resultado
-            [arcano]="l.arcano"
+            [arcano]="a"
             (reiniciar)="reiniciar()"
             (verDetalle)="verDetalle()"
           />
@@ -37,9 +37,9 @@
       }
 
       @case ('detalle') {
-        @if (lectura(); as l) {
+        @if (arcano(); as a) {
           <app-pantalla-detalle
-            [arcano]="l.arcano"
+            [arcano]="a"
             (volver)="volverAlResultado()"
             (reiniciar)="reiniciar()"
           />

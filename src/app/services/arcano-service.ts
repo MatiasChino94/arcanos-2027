@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ANIO } from '../config';
 import { ARCANOS_MAYORES } from '../data/arcanos-mayores';
-import { LecturaArcano, Arcano } from '../models/arcano.model';
+import { Arcano } from '../models/arcano.model';
 
 
 const MESES: string[] = [
@@ -54,18 +54,15 @@ export class ArcanoService {
     );
   }
 
-  calcularLectura(dia: number, mes: number): LecturaArcano {
+  calcularArcano(dia: number, mes: number): Arcano {
     const numeroArcano = this.calcularNumeroArcano(dia, mes);
-    const arcano = this.arcanosPorNumero.get(numeroArcano);
+    const arcano = this.obtenerArcano(numeroArcano);
 
     if (!arcano) {
       throw new Error(`No se encontró un arcano mayor para el número ${numeroArcano}`);
     }
 
-    const nombreMes = MESES[mes] ?? '';
-    const fechaFormateada = `${String(dia).padStart(2, '0')} de ${nombreMes}`;
-
-    return { arcano, fechaFormateada };
+    return arcano;
   }
 
   private calcularNumeroArcano(dia: number, mes: number): number {

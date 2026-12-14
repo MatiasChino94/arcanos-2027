@@ -34,8 +34,3 @@ export interface FechaNacimientoInput {
   mes: number;
 }
 
-export interface LecturaArcano {
-  arcano: Arcano;
-  fechaFormateada: string;
-}
-
