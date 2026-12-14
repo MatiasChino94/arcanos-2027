@@ -19,7 +19,7 @@ const MESES: string[] = [
   'Diciembre',
 ]
 
-const ANIO : number = 2027
+const ANIO = 2027;
 
 @Injectable({ providedIn: 'root', })
 export class ArcanoService {
@@ -53,22 +53,21 @@ export class ArcanoService {
 
   calcularLectura(dia: number, mes: number): LecturaArcano {
     const numeroArcano = this.calcularNumeroArcano(dia, mes);
-    const arcano = this.arcanosPorNumero.get(numeroArcano)
+    const arcano = this.arcanosPorNumero.get(numeroArcano);
 
-    if(!arcano){
-      throw new Error(`No se encontro un arcano mayor para el numero ${numeroArcano}`);
-      
+    if (!arcano) {
+      throw new Error(`No se encontró un arcano mayor para el número ${numeroArcano}`);
     }
-    
 
     const nombreMes = MESES[mes] ?? '';
     const fechaFormateada = `${String(dia).padStart(2, '0')} de ${nombreMes}`;
 
-    return { arcano , fechaFormateada };
+    return { arcano, fechaFormateada };
   }
 
   private calcularNumeroArcano(dia: number, mes: number): number {
-    let total = this.sumarDigitos(dia) + this.sumarDigitos(mes) + this.sumarDigitos(ANIO);
+    let total =
+      this.sumarDigitos(dia) + this.sumarDigitos(mes) + this.sumarDigitos(ANIO);
 
     while (total > 21) {
       if (total === 22) {
