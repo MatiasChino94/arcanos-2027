@@ -19,6 +19,8 @@ const MESES: string[] = [
   'Diciembre',
 ]
 
+const ANIO : number = 2027
+
 @Injectable({ providedIn: 'root', })
 export class ArcanoService {
 
@@ -66,7 +68,7 @@ export class ArcanoService {
   }
 
   private calcularNumeroArcano(dia: number, mes: number): number {
-    let total = dia + mes + 11;
+    let total = this.sumarDigitos(dia) + this.sumarDigitos(mes) + this.sumarDigitos(ANIO);
 
     while (total > 21) {
       if (total === 22) {
