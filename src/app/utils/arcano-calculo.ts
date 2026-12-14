@@ -38,6 +38,14 @@ export function esFechaNacimientoValida(dia: number, mes: number): boolean {
   );
 }
 
+export function formatearFechaNacimiento(dia: number, mes: number): string | null {
+  if (!esFechaNacimientoValida(dia, mes)) {
+    return null;
+  }
+
+  return `${String(dia).padStart(2, '0')} de ${MESES[mes - 1]}`;
+}
+
 export function calcularNumeroArcano(dia: number, mes: number): number {
   let total = sumarDigitos(dia) + sumarDigitos(mes) + sumarDigitos(ANIO);
 

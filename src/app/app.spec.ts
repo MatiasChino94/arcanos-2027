@@ -43,4 +43,38 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(document.activeElement).toBe(compiled.querySelector('h1'));
   });
+
+  it('debería mostrar la fecha consultada en el resultado', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigate(['/resultado', 0], { queryParams: { dia: 17, mes: 12 } });
+    fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Fecha consultada');
+    expect(compiled.textContent).toContain('17 de Diciembre');
+  });
+
+  it('no debería mostrar la fecha si falta o no coincide con el arcano', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+
+    await router.navigate(['/resultado', 0]);
+    fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+    fixture.detectChanges();
+
+    let compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).not.toContain('Fecha consultada');
+
+    await router.navigate(['/resultado', 6], { queryParams: { dia: 17, mes: 12 } });
+    fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+    fixture.detectChanges();
+
+    compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).not.toContain('Fecha consultada');
+  });
 });

@@ -23,6 +23,6 @@ export class PantallaInicioComponent implements OnInit {
 
   protected onConsultar({ dia, mes }: FechaNacimientoInput): void {
     const numero = calcularNumeroArcano(dia, mes);
-    this.router.navigate(['/resultado', numero]);
+    this.router.navigate(['/resultado', numero], { queryParams: { dia, mes } });
   }
 }

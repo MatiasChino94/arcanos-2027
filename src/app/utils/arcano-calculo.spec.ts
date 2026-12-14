@@ -1,6 +1,7 @@
 import {
   calcularNumeroArcano,
   esFechaNacimientoValida,
+  formatearFechaNacimiento,
   obtenerMeses,
 } from './arcano-calculo';
 
@@ -30,6 +31,17 @@ describe('calculo de arcano', () => {
     expect(meses.length).toBe(12);
     expect(meses[0]).toEqual({ valor: 1, etiqueta: 'Enero' });
     expect(meses[11]).toEqual({ valor: 12, etiqueta: 'Diciembre' });
+  });
+
+  it('formatea la fecha consultada', () => {
+    expect(formatearFechaNacimiento(17, 12)).toBe('17 de Diciembre');
+    expect(formatearFechaNacimiento(5, 1)).toBe('05 de Enero');
+  });
+
+  it('no formatea fechas inexistentes', () => {
+    expect(formatearFechaNacimiento(31, 4)).toBeNull();
+    expect(formatearFechaNacimiento(0, 1)).toBeNull();
+    expect(formatearFechaNacimiento(1, 13)).toBeNull();
   });
 
   it('rechaza fechas inexistentes', () => {
