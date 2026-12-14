@@ -2,8 +2,8 @@
 
   <!-- Badge, título y subtítulo (reutilizamos el componente hero) -->
   <app-hero
-    badge="Lectura revelada · 2027"
-    titulo="Tu arcano para el 2027"
+    badge="Lectura revelada · {{ anio }}"
+    titulo="Tu arcano para el {{ anio }}"
     subtitulo="Esta es la energía principal que acompaña tu ciclo anual según tu día y mes de nacimiento."
   />
 
@@ -32,7 +32,7 @@
       <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
         <img
           [src]="arcano().imagen"
-          [alt]="'Ilustración del arcano ' + arcano().nombre + ' para 2027'"
+          [alt]="'Ilustración del arcano ' + arcano().nombre + ' para ' + anio"
           class="w-full h-auto block"
         />
       </div>
@@ -41,7 +41,7 @@
     <!-- Textos -->
     <div class="md:col-span-7 flex flex-col gap-gutter-md">
       <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary">
-        Arcano {{ arcano().numero | romano }} · Año 2027
+        Arcano {{ arcano().numero | romano }} · Año {{ anio }}
       </span>
 
       <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
@@ -58,7 +58,7 @@
 
       <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
         <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
-        <span class="font-body text-body-md">Mensaje central del ciclo 2027</span>
+        <span class="font-body text-body-md">Mensaje central del ciclo {{ anio }}</span>
       </div>
     </div>
   </article>

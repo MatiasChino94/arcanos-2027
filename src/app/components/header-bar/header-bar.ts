@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ANIO } from '../../config';
 
 @Component({
   selector: 'app-header-bar',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './header-bar.html',
 })
 export class HeaderBar {
-  
+  protected readonly anio = ANIO;
 }

@@ -1,4 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
+import { ANIO } from '../../config';
 import { HeroComponent } from '../hero/hero.component';
 import { RomanoPipe } from '../../pipes/romano-pipe';
 import { LecturaArcano } from '../../models/arcano.model';
@@ -10,6 +11,8 @@ import { LecturaArcano } from '../../models/arcano.model';
 })
 export class PantallaResultadoComponent {
   readonly lectura = input.required<LecturaArcano>();
+
+  protected readonly anio = ANIO;
 
   /** Eventos hacia el componente padre */
   readonly reiniciar = output<void>();

@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { ANIO } from '../../config';
 
 @Component({
   selector: 'app-pantalla-carga',
@@ -8,7 +9,8 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 })
 export class PantallaCargaComponent {
 
-   protected readonly alineando = signal(false);
+  protected readonly anio = ANIO;
+  protected readonly alineando = signal(false);
 
   constructor() {
     const temporizador = setTimeout(() => this.alineando.set(true), 900);

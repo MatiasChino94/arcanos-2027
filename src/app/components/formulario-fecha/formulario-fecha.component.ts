@@ -1,4 +1,5 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
+import { ANIO } from '../../config';
 import { ArcanoService } from '../../services/arcano-service';
 import { FechaNacimientoInput } from '../../models/arcano.model';
 import { FormsModule } from '@angular/forms';
@@ -15,6 +16,8 @@ export class FormularioFechaComponent {
   private readonly arcanoService = inject(ArcanoService)
 
   readonly meses = this.arcanoService.obtenerMeses()
+
+  protected readonly anio = ANIO
 
   readonly consultar = output<FechaNacimientoInput>()
 

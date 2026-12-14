@@ -1,4 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
+import { ANIO } from '../../config';
 import { RomanoPipe } from '../../pipes/romano-pipe';
 import { LecturaArcano } from '../../models/arcano.model';
 
@@ -16,6 +17,7 @@ export class PantallaDetalleComponent {
   readonly volver = output<void>();
   readonly reiniciar = output<void>();
 
+  protected readonly anio = ANIO;
   protected readonly arcano = computed(() => this.lectura().arcano);
 
   /** Las tres tarjetas de "Predicciones por área": se recalculan si cambia la lectura */
