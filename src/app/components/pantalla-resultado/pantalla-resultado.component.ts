@@ -1,7 +1,8 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ANIO } from '../../config';
 import { ArcanoService } from '../../services/arcano-service';
+import { SeoService } from '../../services/seo-service';
 import { HeroComponent } from '../hero/hero.component';
 import { RomanoPipe } from '../../pipes/romano-pipe';
 
@@ -10,8 +11,9 @@ import { RomanoPipe } from '../../pipes/romano-pipe';
   imports: [HeroComponent, RouterLink, RomanoPipe],
   templateUrl: './pantalla-resultado.component.html',
 })
-export class PantallaResultadoComponent {
+export class PantallaResultadoComponent implements OnInit {
   private readonly arcanoService = inject(ArcanoService);
+  private readonly seo = inject(SeoService);
 
   readonly numeroArcano = input.required<string>();
 
@@ -19,4 +21,12 @@ export class PantallaResultadoComponent {
   protected readonly arcano = computed(
     () => this.arcanoService.obtenerArcano(Number(this.numeroArcano()))!
   );
+
+  ngOnInit(): void {
+    const arcano = this.arcano();
+    this.seo.actualizar(
+      `Tu arcano para ${this.anio}: ${arcano.nombre} | Arcano ${this.anio}`,
+      arcano.mensajeCentral
+    );
+  }
 }

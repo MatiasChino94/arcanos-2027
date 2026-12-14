@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { calcularNumeroArcano } from '../../utils/arcano-calculo';
+import { SEO_POR_DEFECTO, SeoService } from '../../services/seo-service';
 import { FechaNacimientoInput } from '../../models/arcano.model';
 import { HeroComponent } from '../hero/hero.component';
 import { FormularioFechaComponent } from '../formulario-fecha/formulario-fecha.component';
@@ -11,8 +12,13 @@ import { CartaEsperaComponent } from '../carta-espera/carta-espera.component';
   imports: [HeroComponent, FormularioFechaComponent, CartaEsperaComponent],
   templateUrl: './pantalla-inicio.component.html',
 })
-export class PantallaInicioComponent {
+export class PantallaInicioComponent implements OnInit {
   private readonly router = inject(Router);
+  private readonly seo = inject(SeoService);
+
+  ngOnInit(): void {
+    this.seo.actualizar(SEO_POR_DEFECTO.titulo, SEO_POR_DEFECTO.descripcion);
+  }
 
   protected onConsultar({ dia, mes }: FechaNacimientoInput): void {
     const numero = calcularNumeroArcano(dia, mes);

@@ -1,7 +1,8 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ANIO } from '../../config';
 import { ArcanoService } from '../../services/arcano-service';
+import { SeoService } from '../../services/seo-service';
 import { RomanoPipe } from '../../pipes/romano-pipe';
 
 @Component({
@@ -9,8 +10,9 @@ import { RomanoPipe } from '../../pipes/romano-pipe';
   imports: [RomanoPipe, RouterLink],
   templateUrl: './pantalla-detalle.component.html',
 })
-export class PantallaDetalleComponent {
+export class PantallaDetalleComponent implements OnInit {
   private readonly arcanoService = inject(ArcanoService);
+  private readonly seo = inject(SeoService);
 
   readonly numeroArcano = input.required<string>();
 
@@ -18,6 +20,14 @@ export class PantallaDetalleComponent {
   protected readonly arcano = computed(
     () => this.arcanoService.obtenerArcano(Number(this.numeroArcano()))!
   );
+
+  ngOnInit(): void {
+    const arcano = this.arcano();
+    this.seo.actualizar(
+      `${arcano.nombre} - Arcano ${arcano.numero} | Arcano ${this.anio}`,
+      `${arcano.subtitulo}. ${arcano.significado}`
+    );
+  }
 
   /** Las tres tarjetas de "Predicciones por área": se recalculan si cambia el arcano */
   protected readonly areas = computed(() => {
