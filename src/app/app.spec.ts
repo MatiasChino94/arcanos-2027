@@ -27,6 +27,7 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain(
       'Descubre tu carta para el 2027'
     );
+    expect(compiled.querySelector('header')?.textContent).toContain('BellatrixTarot');
   });
 
   it('debería enfocar el título al navegar a otra pantalla', async () => {
