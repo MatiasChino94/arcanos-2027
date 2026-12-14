@@ -1,7 +1,4 @@
-@if (!mostrandoResultado()) {
-  <app-pantalla-carga />
-} @else {
-  <div class="flex flex-col gap-gutter-lg">
+<div class="flex flex-col gap-gutter-lg animate-resultado-reveal">
 
     <!-- Badge, título y subtítulo (reutilizamos el componente hero) -->
     <app-hero
@@ -69,4 +66,3 @@
       <span>Lectura detallada</span>
     </a>
   </div>
-}

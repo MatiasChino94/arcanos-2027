@@ -158,18 +158,26 @@
   vertical-align: middle;
 }
 
-/* Animación de carga celeste */
-@keyframes spin-slow {
+/* Animación de revelado del resultado */
+@keyframes resultado-reveal {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(12px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.animate-celestial {
-  animation: spin-slow 8s linear infinite;
+.animate-resultado-reveal {
+  animation: resultado-reveal 450ms var(--ease-card-reveal) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-resultado-reveal {
+    animation: none;
+  }
 }
 
 @utility duration-state-change {
