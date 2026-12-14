@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { ArcanoService } from '../../services/arcano-service';
 import { FechaNacimientoInput } from '../../models/arcano.model';
 import { FormsModule } from '@angular/forms';
@@ -15,8 +15,6 @@ export class FormularioFechaComponent {
   private readonly arcanoService = inject(ArcanoService)
 
   readonly meses = this.arcanoService.obtenerMeses()
-
-  readonly cargando = input(false)
 
   readonly consultar = output<FechaNacimientoInput>()
 
@@ -57,12 +55,6 @@ export class FormularioFechaComponent {
     if (!this.fechaValida()) return;
 
     this.consultar.emit({ dia: this.dia()!, mes: this.mes()! });
-  }
-
-  reiniciar(): void {
-    this.dia.set(null);
-    this.mes.set(null);
-    this.intentoEnvio.set(false);
   }
 
 }

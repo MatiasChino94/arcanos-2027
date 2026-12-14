@@ -15,8 +15,7 @@ const DURACION_CARGA_MS = 1800;
 @Component({
   selector: 'app-root',
   imports: [HeaderBar, HeroComponent, FormularioFechaComponent, CartaEsperaComponent, PantallaCargaComponent, PantallaResultadoComponent, PantallaDetalleComponent],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  templateUrl: './app.html'
 })
 export class App {
 
