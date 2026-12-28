@@ -1,97 +1,195 @@
-# BellatrixTarot · Arcano 2027
+# <img src="public/favicon.svg" alt="BellatrixTarot" width="32" align="center" /> BellatrixTarot — Arcano 2027
 
-Aplicación web que calcula tu **arcano mayor del año** a partir de tu día y mes de nacimiento.
+Aplicación web desarrollada con **Angular 21**, **SSR/Prerendering** y **Tailwind CSS 4** que calcula el **Arcano Mayor** que guía tu año **2027** a partir de tu día y mes de nacimiento. Ofrece una experiencia visual cuidada, lectura rápida del resultado y una vista detallada con significado, luz y sombra, predicciones por área (amor, trabajo y bienestar) y consejo anual.
 
-El resultado muestra la carta que te acompaña durante 2027, un mensaje central y un acceso a la lectura detallada con significado, luz, sombra, predicciones por área y un consejo.
+[![Angular](https://img.shields.io/badge/Angular-21.2.0-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
+[![Angular SSR](https://img.shields.io/badge/Angular%20SSR-21.2.33-C3002F?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/guide/ssr)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.1.12-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![RxJS](https://img.shields.io/badge/RxJS-7.8.0-B7178C?style=for-the-badge&logo=reactivex&logoColor=white)](https://rxjs.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-4.0.8-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Prettier](https://img.shields.io/badge/Prettier-3.8.1-F7B93E?style=for-the-badge&logo=prettier&logoColor=black)](https://prettier.io/)
 
-## Stack
+---
 
-- Angular 21 standalone, signals y detección zoneless.
-- Tailwind CSS v4 con tokens de diseño propios.
-- Vitest para tests unitarios.
-- Prerender (SSG) de las pantallas públicas durante el build.
+## Tabla de contenidos
 
-## Desarrollo
+- [Capturas de pantalla](#capturas-de-pantalla)
+- [Características principales](#características-principales)
+- [Arquitectura y estructura del proyecto](#arquitectura-y-estructura-del-proyecto)
+- [Requisitos previos e instalación](#requisitos-previos-e-instalación)
+- [Scripts disponibles](#scripts-disponibles)
+- [Despliegue](#despliegue)
+- [Pruebas unitarias](#pruebas-unitarias)
 
-```bash
-npm install
-npm start
+---
+
+## Capturas de pantalla
+
+| Vista | Descripción |
+| :--- | :--- |
+| **Inicio** | Formulario de fecha de nacimiento (día y mes) y tarjeta de espera antes de revelar la carta. |
+| **Resultado** | Presentación del arcano calculado para el 2027 junto con la fecha consultada y opción para volver a consultar. |
+| **Lectura detallada** | Ficha completa con palabras clave, elemento, regencia, clave del año, significado, luz y sombra, predicciones y consejo. |
+
+### Pantalla de inicio
+![Pantalla de inicio de BellatrixTarot - Arcano 2027](docs/images/img1.JPG)
+
+### Pantalla de resultado
+![Pantalla de resultado mostrando el arcano El Carro para el 2027](docs/images/img2.JPG)
+
+### Pantalla de lectura detallada
+![Pantalla de lectura detallada de El Carro con ficha astrológica, significado, luz y sombra](docs/images/img3.JPG)
+
+### Muestra de cartas del proyecto (`public/assets/cartas/`)
+
+El proyecto incluye las 22 ilustraciones de los Arcanos Mayores en formato `.webp` junto con el reverso oficial.
+
+| Reverso | 0 · El Loco | I · El Mago | VII · El Carro | XVII · La Estrella | XXI · El Mundo |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="public/assets/cartas/reverso.webp" alt="Reverso" width="110" /> | <img src="public/assets/cartas/00-el-loco.webp" alt="El Loco" width="110" /> | <img src="public/assets/cartas/01-el-mago.webp" alt="El Mago" width="110" /> | <img src="public/assets/cartas/07-el-carro.webp" alt="El Carro" width="110" /> | <img src="public/assets/cartas/17-la-estrella.webp" alt="La Estrella" width="110" /> | <img src="public/assets/cartas/21-el-mundo.webp" alt="El Mundo" width="110" /> |
+
+---
+
+## Características principales
+
+- **Cálculo numerológico del arcano anual**: suma los dígitos del día, mes y año configurado (`ANIO = 2027` en `src/app/config.ts`) y los reduce a un Arcano Mayor entre `0` y `21` (si la suma da `22`, retorna `0`, *El Loco*).
+- **Validación real de fechas**: verifica fechas válidas en calendario incluyendo años bisiestos (por ejemplo, `29 de febrero`).
+- **Enrutamiento con lazy loading y guard de validación**: las vistas `/resultado/:numeroArcano` y `/detalle/:numeroArcano` se cargan bajo demanda y están protegidas por el guard funcional `arcanoValido` (solo admite enteros de `0` a `21`; cualquier otra ruta redirige al inicio).
+- **Prerenderizado estático (SSG) e hidratación**: genera las 45 rutas definidas en `prerender-routes.txt` (`/`, `/resultado/0`–`21` y `/detalle/0`–`21`) con `provideClientHydration(withEventReplay())` para mejorar el rendimiento y el SEO.
+- **SEO dinámico**: el servicio `SeoService` actualiza automáticamente el `<title>`, `meta description`, etiquetas Open Graph y Twitter Cards según el arcano consultado.
+- **Lectura completa de los 22 Arcanos Mayores**: incluye subtítulo, palabras clave, elemento, regencia, clave del año, significado, luz y sombra, predicciones (amor, trabajo y bienestar) y consejo para el 2027.
+- **Pipe personalizado de números romanos**: `RomanoPipe` formatea el número del arcano a notación romana (conservando `0` para *El Loco*).
+- **Interfaz moderna y accesible**: construida con Tailwind CSS 4 (`@tailwindcss/forms`), diseño responsivo, soporte para modo claro/oscuro, navegación por teclado y atributos ARIA.
+- **Configuración de año centralizada**: no requiere backend ni variables de entorno; cambiar `ANIO` en `src/app/config.ts` actualiza el cálculo y los textos dinámicos.
+
+---
+
+## Arquitectura y estructura del proyecto
+
+### Flujo de navegación y datos
+
+```mermaid
+flowchart LR
+    A["/ (PantallaInicioComponent)"] -->|"Ingresa día y mes"| B["arcano-calculo.ts\ncalcularNumeroArcano()"]
+    B -->|"Navega con :numeroArcano (0..21)"| C{"Guard arcanoValido"}
+    C -->|"Válido"| D["/resultado/:numeroArcano\n(Lazy Loading)"]
+    C -->|"Inválido"| A
+    D -->|"Ver lectura completa"| E["/detalle/:numeroArcano\n(Lazy Loading)"]
+    D --> F["ArcanoService\n(Map en memoria)"]
+    E --> F
+    F --> G["arcanos-mayores.ts\n(22 Arcanos)"]
+    D --> H["SeoService\n(Title / OG / Twitter)"]
+    E --> H
 ```
 
-La app queda disponible en `http://localhost:4200/`.
-
-## Comandos
-
-| Comando | Descripción |
-|---|---|
-| `npm start` | Servidor de desarrollo con recarga automática |
-| `npm run build` | Build de producción con prerender |
-| `npx ng test --watch=false` | Tests unitarios, una sola corrida |
-
-## Regla de cálculo
-
-1. Se suman los dígitos del día, del mes y del año de la campaña (`2027` → `2 + 0 + 2 + 7 = 11`).
-2. Si el total supera 21, se vuelve a sumar sus dígitos.
-3. Si el total es exactamente 22, se interpreta como **El Loco (0)**.
-
-Ejemplos:
-
-| Fecha | Cálculo | Arcano |
-|---|---|---|
-| 17/12 | `8 + 3 + 11 = 22` | 0 · El Loco |
-| 1/1 | `1 + 1 + 11 = 13` | 13 · La Muerte |
-| 29/8 | `11 + 8 + 11 = 30 → 3` | 3 · La Emperatriz |
-| 31/12 | `4 + 3 + 11 = 18` | 18 · La Luna |
-
-Con la regla actual y el año 2027, los arcanos **1 (El Mago)**, **2 (La Sacerdotisa)** y **12 (El Colgado)** no son alcanzables. Es una consecuencia matemática de la regla, no un error de la app.
-
-## Rutas
-
-| Ruta | Pantalla |
-|---|---|
-| `/` | Inicio: hero, formulario y carta en espera |
-| `/resultado/:numeroArcano` | Resultado del cálculo |
-| `/detalle/:numeroArcano` | Lectura detallada del arcano |
-| `**` | Redirección al inicio |
-
-El guard de rutas solo acepta números enteros entre 0 y 21; cualquier otro valor redirige a `/`.
-
-## Estructura
+### Árbol de carpetas (`src/app`)
 
 ```text
 src/app/
-├── components/        # Pantallas y componentes de UI
-├── data/              # Los 22 arcanos mayores con su contenido
-├── models/            # Tipos de la aplicación
-├── pipes/             # Pipe para números romanos
-├── services/          # Búsqueda de arcanos y metadatos SEO
-├── utils/             # Cálculo y validación de fechas
-├── app.routes.ts      # Rutas y guard de parámetros
-└── config.ts          # Año de la campaña (ANIO)
+├── components/
+│   ├── carta-espera/         # Tarjeta ilustrativa de espera en el inicio
+│   ├── formulario-fecha/     # Formulario de día y mes con validación
+│   ├── header-bar/           # Barra superior de navegación y marca
+│   ├── hero/                 # Encabezado principal de la landing
+│   ├── pantalla-inicio/      # Vista "/" (Hero + Formulario + Carta de espera)
+│   ├── pantalla-resultado/   # Vista "/resultado/:numeroArcano" (lazy)
+│   └── pantalla-detalle/     # Vista "/detalle/:numeroArcano" (lazy)
+├── data/
+│   └── arcanos-mayores.ts    # Catálogo completo de los 22 Arcanos Mayores
+├── models/
+│   └── arcano.model.ts       # Interfaces TypeScript (Arcano, Predicciones, Consejo, etc.)
+├── pipes/
+│   ├── romano-pipe.ts        # Conversión de número de arcano a romano
+│   └── romano-pipe.spec.ts
+├── services/
+│   ├── arcano-service.ts     # Acceso indexado (Map) a los arcanos por número
+│   ├── arcano-service.spec.ts
+│   ├── seo-service.ts        # Actualización dinámica de metadatos SEO / Open Graph
+│   └── seo-service.spec.ts
+├── utils/
+│   ├── arcano-calculo.ts     # Validación, formateo de fechas y cálculo del arcano
+│   └── arcano-calculo.spec.ts
+├── app.config.server.ts      # Configuración de renderizado en servidor (SSR)
+├── app.config.ts             # Providers globales (Router, Hydration, Event Replay)
+├── app.html                  # Plantilla raíz
+├── app.routes.ts             # Rutas, lazy loading y guard arcanoValido
+├── app.routes.spec.ts
+├── app.spec.ts
+├── app.ts                    # Componente raíz
+└── config.ts                 # Constante global ANIO = 2027
 ```
 
-- `utils/arcano-calculo.ts` concentra la lógica pura de meses, validación y número de arcano.
-- `ArcanoService` solo se ocupa de buscar un arcano por número, así el inicio no descarga la data.
-- `SeoService` actualiza título, descripción y metadatos sociales en cada pantalla.
+---
 
-## Prerender y despliegue
+## Requisitos previos e instalación
 
-`npm run build` genera `dist/arcano/browser/` con **45 páginas estáticas**: el inicio, los 22 detalles y los 22 resultados.
+### Requisitos previos
 
-- Las rutas parametrizadas se listan en `prerender-routes.txt`. Si se agregan o cambian rutas, hay que actualizar ese archivo.
-- El HTML no prerenderizado se genera como `index.csr.html`.
-- En un hosting estático, las rutas limpias deben resolverse a su `index.html`, y las rutas desconocidas deben caer al `index.html` raíz para que el guard redirija al inicio.
+- **Node.js**: versión `22` (la misma configurada en `netlify.toml`) o superior compatible con Angular 21.
+- **npm**: versión `11.6.2` o compatible.
+- **Angular CLI** (opcional, se puede ejecutar mediante `npm run ng`).
 
-## Tests
+### Paso a paso
 
-Los tests cubren:
+1. **Clonar el repositorio**
 
-- Cálculo del arcano y validación de fechas (incluido el 29/2).
-- Búsqueda de arcanos por número.
-- Metadatos SEO.
-- Pipe de números romanos.
-- Rutas, guard de parámetros y foco al cambiar de pantalla.
+   ```bash
+   git clone https://github.com/MatiasChino94/arcanos-2027.git
+   cd arcanos-2027
+   ```
 
-## Año de la campaña
+2. **Instalar las dependencias**
 
-El año visible en la interfaz se centraliza en `src/app/config.ts` (`ANIO`). El contenido de `src/app/data/arcanos-mayores.ts` está escrito para la campaña 2027; para reutilizar la app en otro año hay que actualizar la constante y revisar los textos de la data que mencionan el año.
+   ```bash
+   npm install
+   ```
+
+3. **Configuración (sin `environment.ts`)**
+
+   Este proyecto es 100 % frontend y **no requiere archivos `environment.ts` ni variables de entorno** para ejecutarse. Si deseas cambiar el año objetivo del cálculo, edita la constante en `src/app/config.ts`:
+
+   ```ts
+   export const ANIO = 2027;
+   ```
+
+4. **Iniciar el servidor de desarrollo**
+
+   ```bash
+   npm start
+   ```
+
+   También puedes ejecutar `npx ng serve`. La aplicación estará disponible en [http://localhost:4200/](http://localhost:4200/) y se recargará automáticamente al detectar cambios.
+
+---
+
+## Scripts disponibles
+
+| Script | Comando | Descripción |
+| :--- | :--- | :--- |
+| `start` | `npm start` (`ng serve`) | Inicia el servidor de desarrollo en `http://localhost:4200/` con recarga en vivo. |
+| `build` | `npm run build` (`ng build`) | Compila la aplicación para producción en `dist/arcano/` y prerenderiza las 45 rutas de `prerender-routes.txt`. |
+| `watch` | `npm run watch` (`ng build --watch --configuration development`) | Compila en modo desarrollo y observa cambios en los archivos continuamente. |
+| `test` | `npm test` (`ng test`) | Ejecuta los tests unitarios con **Vitest** y `jsdom` mediante `@angular/build:unit-test`. |
+| `ng` | `npm run ng` (`ng`) | Expone el CLI de Angular local para ejecutar comandos y schematics (ej. `npm run ng -- generate component`). |
+
+---
+
+## Despliegue
+
+El repositorio incluye configuración lista para **Netlify** en `netlify.toml`:
+
+- **Build command**: `npm run build`
+- **Publish directory**: `dist/arcano/browser`
+- **Node version**: `22`
+- **Redirects**: fallback SPA (`/*` → `/index.html`, status `200`) sin `force` para priorizar los HTML estáticos prerenderizados (`/`, `/resultado/:n`, `/detalle/:n`).
+
+---
+
+## Pruebas unitarias
+
+Las pruebas cubren el cálculo y validación de fechas, el pipe de números romanos, los servicios (`ArcanoService` y `SeoService`), la configuración de rutas/guards y el componente raíz. Para correrlas:
+
+```bash
+npm test
+```
